@@ -1,0 +1,323 @@
+{
+  "name": "zovo-sbom-viewer",
+  "displayName": "SBOM Viewer (CycloneDX, SPDX)",
+  "description": "Open CycloneDX and SPDX SBOM files in VS Code: component explorer, dependency tree, license breakdown and missing-hash checks, offline.",
+  "version": "0.1.0",
+  "publisher": "zovo",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0F172A",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theluckystrike/sbom-viewer-vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/theluckystrike/sbom-viewer-vscode/issues"
+  },
+  "homepage": "https://github.com/theluckystrike/sbom-viewer-vscode#readme",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "sbom",
+    "cyclonedx",
+    "spdx",
+    "purl",
+    "license",
+    "supply-chain",
+    "security",
+    "compliance"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onUri",
+    "onCustomEditor:zovo-sbom.viewer"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "zovo-sbom.viewer",
+        "displayName": "SBOM Viewer (CycloneDX, SPDX)",
+        "selector": [
+          {
+            "filenamePattern": "*.cdx.json"
+          },
+          {
+            "filenamePattern": "*.spdx.json"
+          },
+          {
+            "filenamePattern": "bom.json"
+          },
+          {
+            "filenamePattern": "sbom.json"
+          },
+          {
+            "filenamePattern": "*.sbom.json"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "zovoSbom.openWith",
+        "title": "Open in SBOM Viewer (CycloneDX, SPDX)",
+        "category": "SBOM Viewer (CycloneDX, SPDX)",
+        "icon": "$(package)"
+      },
+      {
+        "command": "zovoSbom.openSample",
+        "title": "Open the Sample SBOM",
+        "category": "SBOM Viewer (CycloneDX, SPDX)"
+      },
+      {
+        "command": "zovoSbom.openWalkthrough",
+        "title": "Get Started",
+        "category": "SBOM Viewer (CycloneDX, SPDX)"
+      },
+      {
+        "command": "zovoSbom.moreViewers",
+        "title": "More free tools by Zovo",
+        "category": "SBOM Viewer (CycloneDX, SPDX)"
+      },
+      {
+        "command": "zovoSbom.supportDeveloper",
+        "title": "Support the developer",
+        "category": "SBOM Viewer (CycloneDX, SPDX)"
+      },
+      {
+        "command": "zovoSbom.auditLicenses",
+        "title": "Audit SBOM licenses and supply-chain risks (Pro, 1 free try)",
+        "category": "SBOM Viewer (CycloneDX, SPDX)"
+      },
+      {
+        "command": "zovoSbom.diffSboms",
+        "title": "Compare two SBOM files (Pro, 1 free try)",
+        "category": "SBOM Viewer (CycloneDX, SPDX)"
+      },
+      {
+        "command": "zovoSbom.exportComplianceCsv",
+        "title": "Export SBOM inventory to CSV and Markdown (Pro, 1 free try)",
+        "category": "SBOM Viewer (CycloneDX, SPDX)"
+      },
+      {
+        "command": "zovoSbom.zovoPro.auditLicenses",
+        "title": "Zovo Pro: Audit SBOM licenses and supply-chain risks"
+      },
+      {
+        "command": "zovoSbom.zovoPro.diffSboms",
+        "title": "Zovo Pro: Compare two SBOM files"
+      },
+      {
+        "command": "zovoSbom.zovoPro.exportComplianceCsv",
+        "title": "Zovo Pro: Export SBOM inventory to CSV and Markdown"
+      },
+      {
+        "command": "zovoSbom.zovoTitle.auditLicenses",
+        "title": "Zovo Pro: Audit SBOM licenses and supply-chain risks"
+      },
+      {
+        "command": "zovoSbom.zovoTitle.diffSboms",
+        "title": "Zovo Pro: Compare two SBOM files"
+      },
+      {
+        "command": "zovoSbom.zovoTitle.exportComplianceCsv",
+        "title": "Zovo Pro: Export SBOM inventory to CSV and Markdown"
+      },
+      {
+        "command": "zovoSbom.getPro",
+        "title": "Get Zovo Pro (USD 19 once, all Zovo extensions)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoSbom.payWithPayPal",
+        "title": "Pay for Zovo Pro with PayPal (USD 19, team of 5 USD 59)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoSbom.unlockWithSponsors",
+        "title": "I already paid: unlock with GitHub Sponsors",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoSbom.enterLicenseKey",
+        "title": "Enter Zovo Pro license key",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoSbom.removeLicense",
+        "title": "Remove Zovo Pro from this editor",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoSbom.payByCard",
+        "title": "Pay for Zovo Pro by card (USD 19)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoSbom.enterKey",
+        "title": "Enter a key",
+        "category": "Zovo Pro"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "zovoSbom.zovoTitle.auditLicenses",
+          "when": "activeCustomEditorId == 'zovo-sbom.viewer' && config.zovoSbom.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoSbom.zovoTitle.diffSboms",
+          "when": "activeCustomEditorId == 'zovo-sbom.viewer' && config.zovoSbom.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoSbom.zovoTitle.exportComplianceCsv",
+          "when": "activeCustomEditorId == 'zovo-sbom.viewer' && config.zovoSbom.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "zovoSbom.openWith",
+          "when": "resourceFilename =~ /(^(bom|sbom)\\.json$|\\.(cdx|spdx|sbom)\\.json$)/i && !explorerResourceIsFolder",
+          "group": "navigation@9"
+        },
+        {
+          "command": "zovoSbom.zovoPro.auditLicenses",
+          "when": "resourceFilename =~ /(^(bom|sbom)\\.json$|\\.(cdx|spdx|sbom)\\.json$)/i && !explorerResourceIsFolder && config.zovoSbom.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoSbom.zovoPro.diffSboms",
+          "when": "resourceFilename =~ /(^(bom|sbom)\\.json$|\\.(cdx|spdx|sbom)\\.json$)/i && !explorerResourceIsFolder && config.zovoSbom.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoSbom.zovoPro.exportComplianceCsv",
+          "when": "resourceFilename =~ /(^(bom|sbom)\\.json$|\\.(cdx|spdx|sbom)\\.json$)/i && !explorerResourceIsFolder && config.zovoSbom.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "zovoSbom.auditLicenses",
+          "when": "config.zovoSbom.showProTools"
+        },
+        {
+          "command": "zovoSbom.diffSboms",
+          "when": "config.zovoSbom.showProTools"
+        },
+        {
+          "command": "zovoSbom.exportComplianceCsv",
+          "when": "config.zovoSbom.showProTools"
+        },
+        {
+          "command": "zovoSbom.zovoPro.auditLicenses",
+          "when": "false"
+        },
+        {
+          "command": "zovoSbom.zovoPro.diffSboms",
+          "when": "false"
+        },
+        {
+          "command": "zovoSbom.zovoPro.exportComplianceCsv",
+          "when": "false"
+        },
+        {
+          "command": "zovoSbom.zovoTitle.auditLicenses",
+          "when": "false"
+        },
+        {
+          "command": "zovoSbom.zovoTitle.diffSboms",
+          "when": "false"
+        },
+        {
+          "command": "zovoSbom.zovoTitle.exportComplianceCsv",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "SBOM Viewer (CycloneDX, SPDX)",
+      "properties": {
+        "zovoSbom.maxFileMB": {
+          "type": "number",
+          "default": 32,
+          "minimum": 1,
+          "maximum": 256,
+          "description": "Files up to this size open in SBOM Viewer (CycloneDX, SPDX)."
+        },
+        "zovoSbom.pageSize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "maximum": 500,
+          "description": "Components shown on one page of the SBOM table."
+        },
+        "zovoSbom.showProTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Zovo Pro tools (license audit, SBOM diff and CSV export) in the Command Palette, the Explorer menu, the editor title menu and the viewer toolbar. Everything free stays visible."
+        },
+        "zovoSbom.askForRating": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask once for a store rating after 3 SBOM files open without an error across 2 days. Choosing No thanks never asks again. Nothing is sent anywhere."
+        },
+        "zovoSbom.showSupportLinks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the small Rate, More free tools and Zovo Pro links at the bottom of the viewer. Nothing is sent anywhere."
+        },
+        "zovo.sbomview.trial.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the 7-day Zovo Pro trial button in the Pro panel."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "zovoSbom.start",
+        "title": "Get started with SBOM Viewer (CycloneDX, SPDX)",
+        "description": "Inspect CycloneDX and SPDX SBOM JSON files in VS Code: component explorer, dependency tree, license breakdown and missing-hash checks, offline.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Open a CycloneDX or SPDX SBOM file",
+            "description": "Click any *.cdx.json, *.spdx.json, bom.json, sbom.json or *.sbom.json file in the Explorer, or run Open in SBOM Viewer (CycloneDX, SPDX) on any open JSON file.\n[Open the sample SBOM](command:zovoSbom.openSample)",
+            "media": {
+              "image": "images/screenshot.png",
+              "altText": "A CycloneDX SBOM open in the viewer showing components, license breakdown, dependency links and missing-hash warnings."
+            },
+            "completionEvents": [
+              "onCommand:zovoSbom.openSample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node scripts/test.js",
+    "package": "npx -y @vscode/vsce@3 package --no-dependencies"
+  },
+  "sponsor": {
+    "url": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878"
+  }
+}
